@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X-Stream</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="./style/index.css">
+</head>
+<body class="p-6 relative">
+  <header id="page-header" class="flex max-w-[70rem] mx-auto justify-between items-center">
+    <ul class="flex gap-4 items-center">
+      <li>
+        <a href="/">
+          <img src="./assets/logo.svg" alt="X-Stream Logo" class="logo">
+        </a>
+      </li>
+    </ul>
+    <ul >
+      <div class="flex items-center gap-4" id="sign-in-up">
+        <button id="login-button" type="button">Login</button>
+        <button
+          id="open-sign-up-dialog"
+          type="button"
+        >
+          Sign Up
+        </button>
+      </div>
+      <div>
+        <button id="logout-button" class="hidden " type="button">Logout</button>
+      </div>
+    </ul>
+  </header>
+  <div class="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-10 rounded-3xl bg-gray-200/20 shadow p-2 px-4 ">
+    <p id="see-new-messages" class=" cursor-pointer">see new messages ⬆️</p>
+  </div>
+  <main class="mx-auto max-w-[70rem]">
+    <section id="add-new-message-form" class="mb-8 rounded-[1.75rem] hidden border border-slate-100 bg-white p-6 shadow-[0_24px_60px_rgba(15,23,42,0.08)]">
+      <form id="post-new-message" class="flex flex-col gap-5">
+        <h2 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-600">Post a new message</h2>
+        <textarea class="min-h-36 rounded-[1rem] border-0 bg-slate-100 px-4 py-4 text-sm text-slate-700 outline-none placeholder:text-slate-400" name="new-message" id="new-message" placeholder="What's on your mind? Every message is a curated entry."></textarea>
+        <button class="w-fit rounded-full bg-blue-800 px-6 py-3 text-sm font-medium text-white" type="submit">Post Message</button>
+      </form>
+    </section>
+    <section id="messages-feed" class="flex flex-col gap-4">
+      <div id="browse-messages" class="flex flex-col gap-4">
+        <p class="mx-auto mb-[3rem]" id="observe-target"></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sign-in-dialog">
+    <form id="sign-in-form">
+      <h2 id="sign-in-title">Login</h2>
+
+      <label class="sign-up-field">
+        Username
+        <input class="sign-up-input" id="sign-in-username" name="username" type="text" pattern="[A-Za-z0-9._-]{3,20}" required>
+      </label>
+
+      <label class="sign-up-field">
+        Password
+        <input class="sign-up-input" id="sign-in-password" name="password" type="password" pattern="[^<>]{6,64}" required>
+      </label>
+
+      <p id="sign-in-feedback"></p>
+
+      <div id="sign-in-actions">
+        <button id="close-sign-in-dialog" type="button">Close</button>
+        <button id="submit-sign-in" type="submit">Login</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sign-up-dialog">
+    <form id="sign-up-form">
+      <h2 id="sign-up-title">Sign Up</h2>
+
+      <label class="sign-up-field">
+        Username
+        <input class="sign-up-input" id="sign-up-username" name="username" type="text" pattern="[A-Za-z0-9._-]{3,20}" required>
+      </label>
+
+      <label class="sign-up-field">
+        Password
+        <input class="sign-up-input" id="sign-up-password" name="password" type="password" pattern="[^<>]{6,64}" required>
+      </label>
+
+      <label class="sign-up-field">
+        Confirm password
+        <input class="sign-up-input" id="sign-up-confirm-password" name="confirmPassword" type="password" pattern="[^<>]{6,64}" required>
+      </label>
+
+      <p id="sign-up-feedback"></p>
+
+      <div id="sign-up-actions">
+        <button id="close-sign-up-dialog" type="button">Close</button>
+        <button id="submit-sign-up" type="submit">Create account</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="./index.js" type="module"></script>
+</body>
+</html>
